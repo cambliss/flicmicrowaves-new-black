@@ -1,14 +1,7 @@
 import axios from 'axios';
 
-const getApiBaseUrl = () => {
-  if (import.meta.env.VITE_API_BASE_URL) {
-    return import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '');
-  }
-  if (typeof window !== 'undefined' && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
-    return window.location.origin;
-  }
-  return 'http://localhost:4000';
-};
+// Empty base = same origin (backend serves /api and /uploads; Vite dev proxies them).
+const getApiBaseUrl = () => (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 const BASE_URL = getApiBaseUrl();
 
@@ -29,7 +22,7 @@ client.interceptors.response.use(
   (err) => {
     if (err.response?.status === 401) {
       localStorage.removeItem('admin_token');
-      window.location.href = '/login';
+      window.location.href = `${import.meta.env.BASE_URL}login`;
     }
     return Promise.reject(err);
   }
@@ -37,3 +30,4 @@ client.interceptors.response.use(
 
 export default client;
 export const UPLOADS_URL = `${BASE_URL}/uploads`;
+

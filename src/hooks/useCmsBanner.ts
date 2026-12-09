@@ -1,7 +1,7 @@
 import { BASE_URL } from '../config/api';
 import { useEffect, useState } from 'react';
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:4001').replace(/\/$/, '');
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 interface ActiveBannerResponse {
   banner: string | null;

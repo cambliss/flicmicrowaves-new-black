@@ -46,17 +46,25 @@ app.use('/api/products', productsRouter);
 app.use('/api/banners', bannersRouter);
 app.use('/api/home-content', homeContentRouter);
 
-// Root route
-app.get('/', (_req, res) => {
-  res.json({
-    ok: true,
-    message: 'Backend is running',
-    health: '/api/health',
-  });
-});
-
 // Health check
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
+
+// Serve built frontends from the same origin (LAN / single-server deployment).
+// /admin/* -> admin/dist (SPA fallback), everything else -> dist (SPA fallback).
+const fs = require('fs');
+const adminDist = path.join(__dirname, '..', 'admin', 'dist');
+const publicDist = path.join(__dirname, '..', 'dist');
+if (fs.existsSync(adminDist)) {
+  app.use('/admin', express.static(adminDist));
+  app.get('/admin/*', (_req, res) => res.sendFile(path.join(adminDist, 'index.html')));
+}
+if (fs.existsSync(publicDist)) {
+  app.use(express.static(publicDist));
+  app.get('*', (_req, res) => res.sendFile(path.join(publicDist, 'index.html')));
+} else {
+  app.get('/', (_req, res) => res.json({ ok: true, message: 'Backend is running', health: '/api/health' }));
+}
 
 // Global error handler
 app.use((err, _req, res, _next) => {

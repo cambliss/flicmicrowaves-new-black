@@ -116,7 +116,7 @@ const SOLUTION_ICONS = [Radio, Satellite, Shield, Globe, Target, Zap];
 const INDUSTRY_ICONS = [SatelliteDish, RadioTower, ShieldCheck, Factory, CircuitBoard, Target];
 const FEATURED_PRODUCT_ICONS = [Radio, Satellite, Shield, Zap, Globe, Target];
 const HOME_THEME_STORAGE_KEY = 'home-bw-mode';
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:4001').replace(/\/$/, '');
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 export default function Home() {
   const slides = useCmsBannerSlides([]);

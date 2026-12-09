@@ -33,7 +33,7 @@ interface FooterContent {
   copyright: string;
 }
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:4001').replace(/\/$/, '');
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 const emptyFooter: FooterContent = {
   description: '',
@@ -173,9 +173,9 @@ const Footer = () => {
       const first = officeLocations[0];
       const city = first.title?.trim() || 'HYDERABAD';
       const country = first.lines[first.lines.length - 1]?.trim() || 'INDIA';
-      return `FLICMICROWAVES · ${city.toUpperCase()} · ${country.toUpperCase()}`;
+      return `FLICMICROWAVES Â· ${city.toUpperCase()} Â· ${country.toUpperCase()}`;
     }
-    return 'FLICMICROWAVES · HYDERABAD · INDIA';
+    return 'FLICMICROWAVES Â· HYDERABAD Â· INDIA';
   }, [officeLocations]);
 
   const productColumns = useMemo(() => {
@@ -242,7 +242,7 @@ const Footer = () => {
                 ))}
               </div>
               <a href={mapUrl} target="_blank" rel="noreferrer" className="text-goldenrod text-[15px] leading-none font-opensans hover:text-goldenrod/80 transition-colors">
-                View on Google Maps →
+                View on Google Maps â†’
               </a>
             </div>
 
